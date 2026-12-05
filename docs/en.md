@@ -1,6 +1,6 @@
 # Google Photos
 
-Slideshow of your Google Photos pictures on the dashboard
+Show your Google Photos pictures as a slideshow on the Gladys dashboard.
 
 ## Installation
 
@@ -10,11 +10,25 @@ Slideshow of your Google Photos pictures on the dashboard
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+The integration talks to Google Photos through the cloud, with your own Google credentials:
+
+1. In the [Google Cloud console](https://console.cloud.google.com/apis/library/photoslibrary.googleapis.com), create a project, enable the **Photos Library API** and create an OAuth client.
+2. Get a refresh token for the `photoslibrary.readonly` scope.
+3. In the **Configuration** tab, fill in the client ID, the client secret and the refresh token. Optionally give an album ID (empty = whole library), the interval between two photos (minutes) and the random order.
+4. Save, then click **Test the connection**: the number of photos found is shown.
+
+Note: Google restricts what the Library API can read for recent apps. If no photo is found, check the scope and your Google Cloud project settings.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+- A **Google Photos** device (camera type) appears in Gladys: its image is the current photo. The slideshow moves on every interval.
+- Add the **Photo slideshow** widget to a dashboard to see the photos, with a **Next photo** button.
+
+## Scenes and dashboards
+
+- Trigger **Photo changed**: fires each time the slideshow moves on by itself. Filter on the file name; the variables `filename` and `creation_time` are available in the scene.
+- Action **Show the next photo**: moves the slideshow now, and returns `filename` and `creation_time`.
+- Widget **Photo slideshow**: current photo, file name and a **Next photo** button.
 
 ## Help
 

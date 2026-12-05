@@ -12,6 +12,15 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Google Photos integration, created from the Gladys JavaScript template.
+- First version of the Google Photos integration (cloud): slideshow of your Google Photos pictures on the dashboard.
+- `Google Photos` camera device carrying the current photo, rotating every configurable interval (album or whole library, random order).
+- `Photo slideshow` dashboard widget with a "Next photo" button.
+- `Photo changed` scene trigger and `Show the next photo` scene action.
+- "Test the connection" button in the configuration.
+- Manifest texts and documentation in English, French, German and Spanish.
+
+### Removed
+
+- The template demo devices, weather driver, example scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-google-photos/commits/main
