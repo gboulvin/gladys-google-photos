@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
 ### Added
 
 - First version of the Google Photos integration (cloud): slideshow of your Google Photos pictures on the dashboard.
@@ -23,4 +25,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather driver, example scene entries and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-google-photos/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-google-photos/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-google-photos/releases/tag/v1.1.0
