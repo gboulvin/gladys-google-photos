@@ -3,177 +3,254 @@
   "type": "device",
   "name": "Google Photos",
   "description": {
-    "en": "Slideshow of your Google Photos pictures on the dashboard",
-    "fr": "Intégration Google Photos pour Gladys Assistant.",
-    "de": "Google Photos-Integration für Gladys Assistant.",
-    "es": "Integración de Google Photos para Gladys Assistant."
+    "en": "Show your Google Photos pictures as a slideshow on the dashboard",
+    "fr": "Diaporama de vos photos Google Photos sur le tableau de bord",
+    "de": "Diashow Ihrer Google-Fotos auf dem Dashboard",
+    "es": "Presentación de sus fotos de Google Photos en el panel"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-google-photos:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-google-photos/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Google credentials",
+        "fr": "Identifiants Google",
+        "de": "Google-Zugangsdaten",
+        "es": "Credenciales de Google"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create an OAuth client in the Google Cloud console, enable the Photos Library API, then paste the client id, the client secret and a refresh token granted for the photoslibrary.readonly scope.",
+        "fr": "Créez un client OAuth dans la console Google Cloud, activez l'API Photos Library, puis collez l'identifiant client, le secret client et un jeton de rafraîchissement accordé pour le scope photoslibrary.readonly.",
+        "de": "Erstellen Sie in der Google Cloud Console einen OAuth-Client, aktivieren Sie die Photos Library API und fügen Sie Client-ID, Client-Secret und ein Refresh-Token für den Scope photoslibrary.readonly ein.",
+        "es": "Cree un cliente OAuth en la consola de Google Cloud, active la API Photos Library y pegue el ID de cliente, el secreto y un token de actualización con el scope photoslibrary.readonly."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://console.cloud.google.com/apis/library/photoslibrary.googleapis.com",
+          "label": {
+            "en": "Google Cloud console",
+            "fr": "Console Google Cloud",
+            "de": "Google Cloud Console",
+            "es": "Consola de Google Cloud"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "client_id",
+      "type": "string",
+      "label": {
+        "en": "Client ID",
+        "fr": "Identifiant client",
+        "de": "Client-ID",
+        "es": "ID de cliente"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. 123-abc.apps.googleusercontent.com",
+        "fr": "ex. 123-abc.apps.googleusercontent.com",
+        "de": "z. B. 123-abc.apps.googleusercontent.com",
+        "es": "p. ej. 123-abc.apps.googleusercontent.com"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "client_secret",
+      "type": "secret",
+      "label": {
+        "en": "Client secret",
+        "fr": "Secret client",
+        "de": "Client-Secret",
+        "es": "Secreto de cliente"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "refresh_token",
+      "type": "secret",
+      "label": {
+        "en": "Refresh token",
+        "fr": "Jeton de rafraîchissement",
+        "de": "Refresh-Token",
+        "es": "Token de actualización"
+      },
+      "required": true
+    },
+    {
+      "key": "album_id",
+      "type": "string",
+      "label": {
+        "en": "Album ID (optional)",
+        "fr": "Identifiant d'album (facultatif)",
+        "de": "Album-ID (optional)",
+        "es": "ID de álbum (opcional)"
+      },
+      "description": {
+        "en": "Leave empty to use the whole library.",
+        "fr": "Laissez vide pour utiliser toute la photothèque.",
+        "de": "Leer lassen, um die gesamte Mediathek zu verwenden.",
+        "es": "Déjelo vacío para usar toda la biblioteca."
+      },
+      "placeholder": {
+        "en": "e.g. AF1Qip...",
+        "fr": "ex. AF1Qip...",
+        "de": "z. B. AF1Qip...",
+        "es": "p. ej. AF1Qip..."
+      },
+      "required": false
+    },
+    {
+      "key": "interval_minutes",
+      "type": "number",
+      "label": {
+        "en": "Photo change interval (min)",
+        "fr": "Intervalle de changement de photo (min)",
+        "de": "Intervall für den Fotowechsel (Min.)",
+        "es": "Intervalo de cambio de foto (min)"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 5,
+      "min": 1,
+      "max": 1440
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "key": "shuffle",
+      "type": "boolean",
+      "label": {
+        "en": "Random order",
+        "fr": "Ordre aléatoire",
+        "de": "Zufällige Reihenfolge",
+        "es": "Orden aleatorio"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": true
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "photo_changed",
+      "label": {
+        "en": "Photo changed",
+        "fr": "Photo changée",
+        "de": "Foto gewechselt",
+        "es": "Foto cambiada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The slideshow moved on to a new photo.",
+        "fr": "Le diaporama est passé à une nouvelle photo.",
+        "de": "Die Diashow zeigt ein neues Foto.",
+        "es": "La presentación pasó a una nueva foto."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "filename",
+          "type": "string",
+          "label": {
+            "en": "File name",
+            "fr": "Nom du fichier",
+            "de": "Dateiname",
+            "es": "Nombre del archivo"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "filename",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "File name",
+            "fr": "Nom du fichier",
+            "de": "Dateiname",
+            "es": "Nombre del archivo"
+          }
+        },
+        {
+          "key": "creation_time",
+          "type": "string",
+          "label": {
+            "en": "Taken on",
+            "fr": "Prise le",
+            "de": "Aufgenommen am",
+            "es": "Tomada el"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "next_photo",
+      "label": {
+        "en": "Show the next photo",
+        "fr": "Afficher la photo suivante",
+        "de": "Nächstes Foto anzeigen",
+        "es": "Mostrar la foto siguiente"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Move the slideshow to the next photo now.",
+        "fr": "Passe tout de suite le diaporama à la photo suivante.",
+        "de": "Schaltet die Diashow sofort zum nächsten Foto.",
+        "es": "Pasa la presentación a la foto siguiente ahora."
+      },
+      "timeout_seconds": 20,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "filename",
+          "type": "string",
+          "label": {
+            "en": "File name",
+            "fr": "Nom du fichier",
+            "de": "Dateiname",
+            "es": "Nombre del archivo"
+          }
+        },
+        {
+          "key": "creation_time",
+          "type": "string",
+          "label": {
+            "en": "Taken on",
+            "fr": "Prise le",
+            "de": "Aufgenommen am",
+            "es": "Tomada el"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "slideshow",
+      "label": {
+        "en": "Photo slideshow",
+        "fr": "Diaporama photo",
+        "de": "Foto-Diashow",
+        "es": "Presentación de fotos"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Your Google Photos pictures, with a next-photo button.",
+        "fr": "Vos photos Google Photos, avec un bouton photo suivante.",
+        "de": "Ihre Google-Fotos mit einer Taste für das nächste Foto.",
+        "es": "Sus fotos de Google Photos, con un botón de foto siguiente."
+      },
+      "icon": "image",
+      "action_timeout_seconds": 20
     }
   ]
 }

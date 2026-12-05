@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#f1f5fd"/>
+  <rect x="140" y="60" width="520" height="300" rx="24" fill="#ffffff" stroke="#dadce0" stroke-width="4"/>
+  <rect x="170" y="90" width="460" height="240" rx="12" fill="#a8d1ff"/>
+  <circle cx="540" cy="150" r="30" fill="#fbbc04"/>
+  <path d="M170 330 L300 190 L400 290 L470 230 L630 330 Z" fill="#34a853"/>
+  <path d="M170 330 L260 245 L330 330 Z" fill="#188038"/>
+  <circle cx="340" cy="385" r="8" fill="#4285f4"/>
+  <circle cx="400" cy="385" r="8" fill="#ea4335"/>
+  <circle cx="460" cy="385" r="8" fill="#dadce0"/>
+  <text x="400" y="460" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="bold" fill="#3c4043" text-anchor="middle">Google Photos</text>
+  <text x="400" y="505" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#5f6368" text-anchor="middle">Slideshow for Gladys Assistant</text>
+</svg>
