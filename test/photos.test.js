@@ -68,3 +68,18 @@ test('bad credentials and missing configuration are reported', async () => {
     /No photo/,
   );
 });
+
+test('every Google request carries a deadline', async () => {
+  const fetchImpl = fakeFetch();
+  const photos = createPhotos(config, { fetchImpl });
+  await photos.check();
+  await photos.advance();
+  await photos.cameraImage();
+  assert.ok(
+    fetchImpl.calls.some((c) => !c.url.includes('googleapis.com')),
+    'a photo was downloaded',
+  );
+  for (const call of fetchImpl.calls) {
+    assert.ok(call.options.signal instanceof AbortSignal, `${call.url} has no deadline`);
+  }
+});
